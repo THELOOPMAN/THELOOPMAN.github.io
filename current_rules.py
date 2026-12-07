@@ -188,6 +188,21 @@ def apply_current_rules(data):
         '确认死亡倒放后的生命、位置、敌人状态和代价。':'确认死亡倒放后的平衡值、位置、敌人状态和代价。',
         '恢复点、生命及敌人状态待定。':'恢复点、平衡值及敌人状态待定。'
     })
+    # Confirmed order of spaces in the collection-hall level.
+    route=section('levels','levels-3')
+    route['title']='个人收藏馆：关卡流程'
+    route['items'][0]=p('个人收藏馆按以下七段顺序推进：大厅 → 陈列室 → 长廊 → 走廊 → 数字交互厅 → 大厅二楼走廊 → Boss 房。各段耗时、敌人配置与检查点位置待定；12 月 15 日两关交付仍按前文范围执行。')
+    route_table=table_of(route)
+    route_table[0]=['区域','战斗／流程内容','下一段']
+    route_table[1]=[
+        ['大厅','教学战斗。','陈列室'],
+        ['陈列室','群战战斗。','长廊'],
+        ['长廊','横版战斗。','走廊'],
+        ['走廊','通行衔接。','数字交互厅'],
+        ['数字交互厅','群战与精英怪战斗。','大厅二楼走廊'],
+        ['大厅二楼走廊','通行衔接。','Boss 房'],
+        ['Boss 房','Boss 战斗。','本路线终点']]
+    section('levels','levels-1')['items'][0]=p('一个白盒、一个地编，主要展示走廊横版战斗，目标走通。A／B 为两份交付的编号；个人收藏馆的完整区域顺序见后文，两份演示关卡各自覆盖哪些区域仍待明确。')
     # Keep actual pending parameter values; remove only bracketed status labels.
     import re
     def without_status_labels(value):
