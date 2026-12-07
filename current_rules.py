@@ -122,4 +122,16 @@ def apply_current_rules(data):
         '后续候选：恢复投掷后才测试远程弱点。':'后续候选：扩展远程机制时再测试弱点。',
         '恢复投掷后再测离手状态。':'连段抛环与弹回追击需测试离手状态。'
     })
+    # Apply the latest targeted browser cleanup without changing combo tables.
+    combo=section('combat','combat-3')
+    combo['items']=[item for item in combo['items'] if not (item[0]=='p' and item[1][0].startswith('【已有】连招已确定。X1 为'))]
+    ring=section('combat','combat-6')
+    ring['items']=ring['items'][:2]
+    group=section('combat','combat-7')
+    group['items'][0][1][0]=group['items'][0][1][0].replace('以下是本项目的实现提案，不是对《师父》内部算法的声明。','')
+    enemies=section('combat','combat-8')
+    enemies['items'][0]=p('【已有】基础敌人与重型敌人为主要杂兵；精英打手为精英怪，战斗层级介于 Boss 与杂兵之间。')
+    for row in table_of(enemies)[1]:
+        if row[0]=='精英变体，后续':
+            row[:]=['精英打手（精英怪）','介于 Boss 与杂兵之间的独立敌人层级；具体招式与战斗表现待定。','生命、失衡与伤害参数待定。']
     return data
