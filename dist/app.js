@@ -8,8 +8,7 @@ const categories=[
  {id:'story',en:'STORY & ART',desc:'一个人的救援，与被改写的未来。',image:'character-concept-fighter-hq.jpg'}
 ];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tags={已有:'existing',建议:'proposed',待定:'pending',暂缓:'deferred'};
-const rich=s=>esc(s).replace(/【(已有|建议|待定|暂缓)([^】]*)】/g,(_,s,rest)=>`<span class="tag ${tags[s]}">${s}${rest}</span>`);
+const rich=esc;
 const flat=c=>c.items.map(([kind,args])=>args.flat(5).join(' ')).join(' ');
 const imageFor=id=>categories.find(c=>c.id===id)?.image||'cover-hero-hq.jpg';
 let observer;
@@ -42,17 +41,15 @@ function route(){if(location.hash==='#/levels/levels-2'){location.replace('#/com
 window.addEventListener('hashchange',route);route();
 function toast(text){const el=document.querySelector('#toast');el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 main.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const url=new URL(location.href);url.hash='/'+b.dataset.copy;try{await navigator.clipboard.writeText(url.href);toast('章节链接已复制')}catch{location.hash='/'+b.dataset.copy;toast('已定位章节，可复制地址栏链接')}});
-const dialog=document.querySelector('dialog'),searchInput=document.querySelector('#search-input');let searchScope='',status='全部',returnFocus;
+const dialog=document.querySelector('dialog'),searchInput=document.querySelector('#search-input');let searchScope='',returnFocus;
 const searchEntries=Object.entries(data).flatMap(([id,p])=>p.chapters.map(c=>({id,chapter:c,label:p.label,text:c.title+' '+flat(c)})));
-function openSearch(scope=''){returnFocus=document.activeElement;searchScope=scope;status='全部';searchInput.value='';document.querySelector('#search-title').textContent=scope?'搜索'+data[scope].label:'搜索项目需求';dialog.showModal();renderFilters();search();searchInput.focus()}
+function openSearch(scope=''){returnFocus=document.activeElement;searchScope=scope;searchInput.value='';document.querySelector('#search-title').textContent=scope?'搜索'+data[scope].label:'搜索项目需求';dialog.showModal();search();searchInput.focus()}
 function closeSearch(){dialog.close();returnFocus?.focus()}
 document.querySelector('#search-open').addEventListener('click',()=>openSearch());document.querySelector('#search-close').addEventListener('click',closeSearch);
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSearch()}});
 document.addEventListener('keydown',e=>{if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();if(!dialog.open)openSearch()}});
-function renderFilters(){document.querySelector('#search-filters').innerHTML=['全部','已有','建议','待定','暂缓'].map(s=>`<button class="${s===status?'active':''}" aria-pressed="${s===status}" data-status="${s}">${s}</button>`).join('')}
-document.querySelector('#search-filters').addEventListener('click',e=>{if(e.target.dataset.status){status=e.target.dataset.status;renderFilters();search()}});
 function highlight(s,q){if(!q)return esc(s);return esc(s).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),m=>`<mark>${m}</mark>`)}
-function search(){const q=searchInput.value.trim().toLowerCase();let results=searchEntries.filter(e=>(!searchScope||e.id===searchScope)&&(!q||e.text.toLowerCase().includes(q))&&(status==='全部'||e.text.includes('【'+status)||e.chapter.title.includes(status)));
- document.querySelector('#search-count').textContent=`${results.length} 个匹配章节${status!=='全部'?' · 筛选包含“'+status+'”标记的章节':''}`;
- document.querySelector('#search-results').innerHTML=results.length?results.map(e=>{let at=q?e.text.toLowerCase().indexOf(q):0;let start=Math.max(0,at-38);let snippet=e.text.slice(start,start+150);return `<button class="result" data-destination="${e.id}/${e.chapter.id}"><span>${esc(e.label)}</span><h3>${highlight(e.chapter.title,q)}</h3><p>${start?'…':''}${highlight(snippet,q)}${e.text.length>start+150?'…':''}</p></button>`}).join(''):'<p class="empty">没有找到匹配内容，试试更短的关键词或切换状态。</p>'}
+function search(){const q=searchInput.value.trim().toLowerCase();let results=searchEntries.filter(e=>(!searchScope||e.id===searchScope)&&(!q||e.text.toLowerCase().includes(q)));
+ document.querySelector('#search-count').textContent=`${results.length} 个匹配章节`;
+ document.querySelector('#search-results').innerHTML=results.length?results.map(e=>{let at=q?e.text.toLowerCase().indexOf(q):0;let start=Math.max(0,at-38);let snippet=e.text.slice(start,start+150);return `<button class="result" data-destination="${e.id}/${e.chapter.id}"><span>${esc(e.label)}</span><h3>${highlight(e.chapter.title,q)}</h3><p>${start?'…':''}${highlight(snippet,q)}${e.text.length>start+150?'…':''}</p></button>`}).join(''):'<p class="empty">没有找到匹配内容，试试更短的关键词。</p>'}
 searchInput.addEventListener('input',search);document.querySelector('#search-results').addEventListener('click',e=>{const b=e.target.closest('[data-destination]');if(b){closeSearch();location.hash='/'+b.dataset.destination;route()}});

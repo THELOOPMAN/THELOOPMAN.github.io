@@ -134,4 +134,11 @@ def apply_current_rules(data):
     for row in table_of(enemies)[1]:
         if row[0]=='精英变体，后续':
             row[:]=['精英打手（精英怪）','介于 Boss 与杂兵之间的独立敌人层级；具体招式与战斗表现待定。','生命、失衡与伤害参数待定。']
-    return data
+    # Keep actual pending parameter values; remove only bracketed status labels.
+    import re
+    def without_status_labels(value):
+        if isinstance(value,str):return re.sub(r'【(?:已有|建议|待定|暂缓)[^】]*】','',value)
+        if isinstance(value,list):return [without_status_labels(v) for v in value]
+        if isinstance(value,dict):return {k:without_status_labels(v) for k,v in value.items()}
+        return value
+    return without_status_labels(data)
