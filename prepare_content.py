@@ -21,6 +21,21 @@ art['id']='story-art';art['title']='美术、动画与声音方向'
 art['gallery']=[['scene-concept-01-hq.jpg','场景概念 · 展馆空间'],['character-concept-fighter-hq.jpg','敌人概念 · 面具打手'],['hero-sketch-01-hq.jpg','主角设计草图'],['scene-concept-04-hq.jpg','场景概念 · 红色室内']]
 out['story']['chapters'].append(art)
 out['story']['desc']='从主角救回爱人的动机，到远未来的猎杀幸存者；在剧本、角色与红黑视觉中建立同一个世界。'
+# Retain the user's five browser annotations when regenerating the web edition.
+out=json.loads(json.dumps(out,ensure_ascii=False))
+combat=out['combat']['chapters']
+combat[0]['title']='核心战斗循环'
+combo=next(c for c in combat if c['id']=='combat-3')
+combo['items'][0]=['p',['【已有】普攻最多五连击的方向保留；X3 为转身劈下击退。X4 为向后转身并扔出圆环；X5 为圆环弹回后，跃向目标并劈下。前摇／有效／后摇帧及伤害／失衡参数均待定。圆环抛出与召回本期仍暂缓。'],{}]
+for kind,args,*_ in combo['items']:
+    if kind=='table':
+        args[0][3]='作用'
+        for row in args[1]:
+            row[1:3]=['待定','待定']
+            if row[0]=='X4':row[3]='向后转身并扔出圆环'
+            if row[0]=='X5':row[3]='圆环弹回后，跃向目标并劈下'
+combo['items']=[item for item in combo['items'] if not (item[0]=='p' and item[1][0].startswith('【建议】输入缓冲先试'))]
+
 dist=here/'dist';(dist/'assets').mkdir(exist_ok=True,parents=True)
 (dist/'data.js').write_text('window.PROJECT_DATA = '+json.dumps(out,ensure_ascii=False)+';\n',encoding='utf-8')
 assets=['cover-hero-hq.jpg','core-battle-hq.jpg','scene-concept-01-hq.jpg','scene-concept-04-hq.jpg','character-concept-fighter-hq.jpg','hero-sketch-01-hq.jpg','level-blockout-hq.jpg']
