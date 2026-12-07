@@ -10,9 +10,9 @@ try {
     if ($parent) {
         git fetch origin gh-pages
         if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch deployment branch.' }
-        $siteCommit = git commit-tree $siteTree -p origin/gh-pages -m 'Publish Rewinder requirements'
+        $siteCommit = git commit-tree $siteTree -p origin/gh-pages -m 'Publish THELOOPMAN requirements'
     } else {
-        $siteCommit = git commit-tree $siteTree -m 'Publish Rewinder requirements'
+        $siteCommit = git commit-tree $siteTree -m 'Publish THELOOPMAN requirements'
     }
     if ($LASTEXITCODE -ne 0) { throw 'Failed to prepare deployment.' }
     git push origin "${siteCommit}:refs/heads/gh-pages"
