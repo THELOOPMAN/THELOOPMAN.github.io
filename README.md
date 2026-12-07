@@ -1,6 +1,6 @@
-# REWINDER · 项目需求档案
+# THELOOPMAN · 项目需求档案
 
-Rewinder / THE LOOPMAN 的网页需求入口，分为战斗策划、关卡策划、系统策划、剧情与美术。内容基线为 v0.8 策划分册。
+THELOOPMAN 的网页需求入口，分为战斗策划、关卡策划、系统策划、剧情与美术。内容基线为 v0.8 策划分册。
 
 在线访问：https://Xuke916.github.io/rewinder-requirements/
 
