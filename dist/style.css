@@ -3,7 +3,7 @@
 
 
 /* Display the supplied studio artwork in a tight SVG viewport; keep its original pixels. */
-header .brand{flex-shrink:0;mix-blend-mode:screen}
+header .brand{flex-shrink:0}
 .studio-logo{display:block;width:180px;height:auto;aspect-ratio:1022 / 363;overflow:hidden}
 @media(max-width:1100px){.studio-logo{width:156px}}
 @media(max-width:760px){header{gap:8px}.studio-logo{width:clamp(84px,24vw,110px)}}
