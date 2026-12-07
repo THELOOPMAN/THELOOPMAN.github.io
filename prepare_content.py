@@ -36,6 +36,24 @@ for kind,args,*_ in combo['items']:
             if row[0]=='X5':row[3]='圆环弹回后，跃向目标并劈下'
 combo['items']=[item for item in combo['items'] if not (item[0]=='p' and item[1][0].startswith('【建议】输入缓冲先试'))]
 
+# Further browser annotations: trim only the selected labels, row and prose.
+loop=combat[0]
+for kind,args,*_ in loop['items']:
+    if kind=='table':
+        args[0][1]='循环'
+        args[1]=[row for row in args[1] if row[0]!='完整流程']
+    elif kind=='h' and args[0]=='一段目标体验【建议示例，不是固定脚本】':
+        args[0]='目标体验'
+for chapter_id,prefix in [
+    ('combat-4','【待定】X1／X2 的具体动作、X4／X5 的本期替代'),
+    ('combat-6','本页取代旧版的离手／召回状态表。'),
+]:
+    section=next(c for c in combat if c['id']==chapter_id)
+    section['items']=[item for item in section['items'] if not (item[0]=='p' and item[1][0].startswith(prefix))]
+boss=next(c for c in combat if c['id']=='combat-10')
+for kind,args,*_ in boss['items']:
+    if kind=='p':args[0]=args[0].replace('暂称“收藏馆守卫”，不预设其正式身份。','')
+
 dist=here/'dist';(dist/'assets').mkdir(exist_ok=True,parents=True)
 (dist/'data.js').write_text('window.PROJECT_DATA = '+json.dumps(out,ensure_ascii=False)+';\n',encoding='utf-8')
 assets=['cover-hero-hq.jpg','core-battle-hq.jpg','scene-concept-01-hq.jpg','scene-concept-04-hq.jpg','character-concept-fighter-hq.jpg','hero-sketch-01-hq.jpg','level-blockout-hq.jpg']
