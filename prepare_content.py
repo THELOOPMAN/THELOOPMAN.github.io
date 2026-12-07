@@ -54,6 +54,9 @@ boss=next(c for c in combat if c['id']=='combat-10')
 for kind,args,*_ in boss['items']:
     if kind=='p':args[0]=args[0].replace('暂称“收藏馆守卫”，不预设其正式身份。','')
 
+from current_rules import apply_current_rules
+out=apply_current_rules(out)
+
 dist=here/'dist';(dist/'assets').mkdir(exist_ok=True,parents=True)
 (dist/'data.js').write_text('window.PROJECT_DATA = '+json.dumps(out,ensure_ascii=False)+';\n',encoding='utf-8')
 assets=['cover-hero-hq.jpg','core-battle-hq.jpg','scene-concept-01-hq.jpg','scene-concept-04-hq.jpg','character-concept-fighter-hq.jpg','hero-sketch-01-hq.jpg','level-blockout-hq.jpg']

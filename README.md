@@ -23,6 +23,7 @@ python -m http.server 4173 --directory dist
 ## 更新内容
 
 - `dist/data.js`：网页全部章节与状态标记。
+- `current_rules.py`：当前汇报日期、已确定连招、LB 技能轮盘等最新规则，应用于 v0.8 原始内容之后。
 - `dist/app.js`：页面、路由、搜索、内容展示。
 - `dist/style.css`：首页与通用响应式样式。
 - `dist/article.css`：宽幅封面、深紫背景与居中单栏的策划阅读页样式。

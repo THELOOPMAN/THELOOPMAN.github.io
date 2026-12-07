@@ -1,0 +1,115 @@
+"""Latest confirmed web-edition rules, applied after the original v0.8 baseline."""
+def apply_current_rules(data):
+    def text_update(x):
+        if isinstance(x,str):
+            return x.replace('12 月 18 日','12 月 15 日').replace('12.18','12.15').replace('中期毕设答辩','中期毕设汇报').replace('中期答辩计划','中期汇报计划')
+        if isinstance(x,list):return [text_update(v) for v in x]
+        if isinstance(x,dict):return {k:text_update(v) for k,v in x.items()}
+        return x
+    data=text_update(data)
+    def section(group,ident):return next(c for c in data[group]['chapters'] if c['id']==ident)
+    def p(s):return ['p',[s],{}]
+    def h(s):return ['h',[s],{}]
+    def table(head,rows):return ['table',[head,rows],{}]
+    def table_of(c):return next(x[1] for x in c['items'] if x[0]=='table')
+    def replace_all(replacements):
+        def visit(x):
+            if isinstance(x,str):
+                for a,b in replacements.items():x=x.replace(a,b)
+                return x
+            if isinstance(x,list):return [visit(v) for v in x]
+            if isinstance(x,dict):return {k:visit(v) for k,v in x.items()}
+            return x
+        return visit(data)
+
+    section('levels','levels-2')['title']='镜头'
+    inputs=section('combat','combat-2')
+    inputs['items'][0]=p('【已有】连招已确定。未打开技能轮盘时，X 为普攻连段，Y 为重击（保留），A 为闪避，B 为交互／处决。按住 LB 打开技能轮盘，用 X／Y／A／B 选择并释放技能。防御以闪避与完美闪避为核心，闪避优先级最高；没有格挡、弹反与自由跳跃。')
+    rows=table_of(inputs)[1]
+    for row in rows:
+        if row[0]=='X':row[2]='轮盘未打开时执行已确定连招；X4 抛环，X5 弹回后跃向目标劈下。'
+        elif row[0]=='A':row[2]='轮盘未打开时为闪避；无方向输入的处理仍待验证。'
+        elif row[0]=='LB／LT／RT／RB':row[:]=['LT／RT／RB','暂不分配','不新增独立投环或手动召回入口。']
+        elif row[0]=='Y':row[2]='轮盘未打开时保留重击入口；动作参数和制作深度另行记录。'
+        elif row[0]=='B':row[2]='轮盘未打开时为交互／处决；同次输入只执行一项。'
+    rows.insert(3,['按住 LB','技能轮盘','打开轮盘后，用 X／Y／A／B 选择并释放对应技能。'])
+    inputs['items'].extend([h('技能轮盘输入【已有】'),p('按住 LB 时，X／Y／A／B 路由到技能选择与释放，不同时触发普攻、重击、闪避或交互／处决。轮盘未打开时，恢复这些按键的基础战斗功能。四个按键对应的具体技能、松开 LB 的处理及施法中断规则待补。')])
+    combo=section('combat','combat-3')
+    combo['items'][0]=p('【已有】连招已确定。X3 为转身劈下造成击退；X4 为向后转身并扔出圆环；X5 为圆环弹回后，跃向目标并劈下。X1／X2 沿用已确定方案，具体动作资料待回填。动作前摇／有效／后摇帧及伤害／失衡参数均待定。')
+    chain=section('combat','combat-4');chain['title']='已确定连招与动作衔接'
+    chain['items']=[
+        table(['项目','已确定动作／功能','衔接与参数'],[
+            ['X1／X2','沿用已确定的起手与连续攻击方案，具体动作资料待回填。','前摇／有效／后摇帧、伤害／失衡待定。'],
+            ['X3','转身劈下，命中造成击退。','击退距离、受击方向与接敌规则待验证。'],
+            ['X4','向后转身并扔出圆环。','圆环飞行、命中时点与连段衔接待联调。'],
+            ['X5','圆环弹回后，跃向目标并劈下。','弹回时点、追击目标、落点和判定待联调。'],
+            ['Y','重击入口保留。','动作参数和本期制作深度另行确认。']]),
+        h('连段衔接'),p('连招方案已确定，制作与联调按当前方案展开。X4 与 X5 构成抛环、弹回和跃进劈下链路，动作实装与判定联调进度分别记录。'),
+        h('12 月 15 日汇报验收【建议】'),p('基础 locomotion、战斗动画第一版、两个可走通关卡仍是汇报交付项。战斗按已确定连招盘点制作状态，验证 X3 击退、X4 抛环、X5 弹回跃进劈下，以及闪避／完美闪避、B 交互／处决与死亡倒放的衔接。'),
+        h('闪避与动作清理'),p('所有已接入攻击和交互／处决状态继续遵守闪避最高优先级；取消时清理旧判定、位移和配对状态。X4／X5 联调需检查圆环唯一性、弹回确认、追击落点与镜头可读性。')]
+    ring=section('combat','combat-6');ring['title']='圆环与连招状态'
+    ring['items']=[p('【已有】按已确定连招，X4 向后转身并扔出圆环，X5 在圆环弹回后跃向目标并劈下。当前口径按连段内的抛出、弹回与追击描述。'),
+        table(['模块','当前规则','待补／验证'],[
+            ['持环近战','普攻起手、X3 击退、Y 重击入口、闪避与处决。','动作衔接与数值仍需联调。'],
+            ['X4 抛环','向后转身并扔出圆环。','飞行轨迹、命中与取消时的圆环状态。'],
+            ['X5 弹回追击','圆环弹回后，跃向目标并劈下。','弹回确认、目标可达、落点与伤害判定。'],
+            ['独立投掷／手动召回','没有新增单独的操作入口。','是否扩展为独立能力另行确认。'],
+            ['技能轮盘','按住 LB，以 X／Y／A／B 选择并释放技能。','四个按键的技能对应关系待补。']]),
+        h('武器状态【建议】'),p('持握、抛出、飞行、弹回和重新持握需保持单一圆环实例。受击、闪避取消、处决、死亡和复活时清理旧判定，避免圆环复制、丢失或重复结算。'),
+        h('对场景和战斗的影响【建议】'),p('两关以走通和战斗展示为目标，不新增投环开门、远程弱点或手动召回才能前进的要求。X5 跃进属于连段动作，不增加自由跳跃键。')]
+    execution=section('combat','combat-9');execution['title']='失衡与处决'
+    execution['items'][0]=p('【已有】处决动画是体验重点。当前版本保留处决动作与演出，失衡阈值、生命条件和演出保护仍为建议规则。')
+    stages=table_of(execution);stages[1]=[row for row in stages[1] if 'QTE' not in row[0]]
+    execution['items'][6][1][0]=execution['items'][6][1][0].split('；QTE')[0]+'。'
+    execution['items'][7][1][0]=execution['items'][7][1][0].split('不改变两种剧情结局。')[-1]
+    execution['items'][8][1][0]=execution['items'][8][1][0].replace('、QTE 频率','')
+    camera=section('levels','levels-2')
+    table_of(camera)[1][2][2]='墙边使用备用机位；禁止穿模和遮挡处决动作。'
+    animation=section('combat','combat-11')
+    animation['items'][0]=p('12 月 15 日战斗首版验收建议如下；基础 locomotion 的完整验收由《系统策划》维护。连招方案已确定，动作实装程度逐项盘点；帧数、伤害／失衡和 Y 重击制作深度继续另行确认。')
+    animation_rows=table_of(animation)[1]
+    for row in animation_rows:
+        if row[0]=='战斗第一版':row[1:]=['已确定连招、X3 击退、X4 抛环、X5 弹回跃进劈下、基础受击与死亡；Y 重击入口保留。','盘点并验证已接入动作；B 交互／处决与 LB 技能轮盘可验证。']
+    animation_rows.append(['技能轮盘','按住 LB 打开，X／Y／A／B 选择并释放技能。','检查面键输入分流、技能提示与释放反馈，避免同时触发基础动作。'])
+    system=section('systems','systems-1')
+    system['items'][0]=p('基础 locomotion 覆盖角色移动、起停、转向与碰撞；战斗键位和动作优先级由《战斗策划》维护。连招已确定，Y 为重击（保留），B 为交互／处决；按住 LB 打开技能轮盘，用 X／Y／A／B 选择并释放技能。')
+    system['items'][3]=p('探索采用行走、奔跑与情境翻越；不设自由跳跃键。X5 为圆环弹回后的连段跃进劈下。轮盘未打开时，B 交互提示应指出当前唯一目标；移动和吸附不穿墙。')
+    skills=section('systems','systems-2')
+    skills['items'][0][1][0]+='【已有】按住 LB 打开技能轮盘，使用 X／Y／A／B 选择并释放技能。'
+    for row in table_of(skills)[1]:
+        if row[0]=='圆环时间印记':row[1]='后续候选，是否接入当前连招和技能轮盘仍待确认。'
+    skills['items'].extend([h('技能轮盘操作【已有】'),p('按住 LB 显示技能轮盘；X／Y／A／B 用于选择并释放对应技能。四个按键对应的技能名称与效果尚未提供，不预设现有候选能力的排列。'),
+        table(['选择键','对应技能','操作'],[[key,'待补充','按住 LB 时选择并释放对应技能。'] for key in ['X','Y','A','B']]),
+        h('轮盘待补规则'),p('需补齐四个技能的对应关系、松开 LB 的处理、轮盘是否影响游戏速度，以及无能量、冷却和施法中断时的表现。')])
+    hud=section('systems','systems-5')
+    hud['items'][1]=p('建议展示生命、已实装技能能量与 B 交互／处决目标。按住 LB 显示技能轮盘，并标注 X／Y／A／B 对应技能、可用状态与释放反馈。增加完美闪避即时反馈，不显示旧版防御压力；接近敌人只显示当前目标生命与失衡，可处决提示高于普通目标标记。')
+    technical=table_of(section('systems','systems-6'))[1]
+    technical[0][1]='GAS 管理已确定连招、闪避和 B 交互／处决；Y 重击入口保留；按住 LB 的技能轮盘负责 X／Y／A／B 选择与技能释放。'
+    technical[1][1]='维护持握、X4 抛出／飞行、弹回和 X5 追击状态；处理动作取消、圆环唯一性与重复命中保护。'
+    overview=section('overview','overview-1')
+    overview['items'][3]=p('空间控制：以已确定连招、X3 击退、移动与闪避调整距离；X4 向后转身并扔出圆环，X5 在圆环弹回后跃向目标并劈下。攻击吸附帮助兑现目标意图，具体帧数与伤害／失衡待定。')
+    plan=section('overview','overview-4')
+    plan['items'][0]=p('【已有】汇报日期确认为 2026 年 12 月 15 日。交付目标为基础 locomotion、战斗动画第一版、两个关卡。两个关卡一个白盒、一个地编，主要为走廊横版战斗，达到走通即可。连招已确定，技能操作为按住 LB 打开轮盘、XYAB 选择并释放；下表为倒排建议，实际完成度仍需盘点。')
+    table_of(plan)[1]=[
+        ['12.08—12.09','基础 locomotion 联调；按已确定连招接入动作；验证 LB 技能轮盘；白盒走通、地编路线铺设。','两关路径明确，首批动作可操作，技能轮盘输入可验证。'],
+        ['12.10—12.11','横版群战、完美闪避反馈与连招衔接；两关分别打包验证。','两关均可从入口走到出口，战斗动画有第一版。'],
+        ['12.12—12.13','整合两关与动作；处理墙角、视角、碰撞、卡死，确定汇报路线。','完整演示至少连续走通两轮。'],
+        ['12.14','冻结新增内容，只修阻断；备份可玩包、录屏与汇报素材并彩排。','演示机三轮通过，有备用包和视频。'],
+        ['12.15','按已跑通路线汇报三个交付项。','明确展示首版动画、白盒与地编的阶段状态。']]
+    risk=section('overview','overview-5');risk['items'][4][1][0]=risk['items'][4][1][0].replace('12 月 16 日','12 月 14 日')
+    missing=section('overview','overview-6')
+    missing['items'][3]=p('P1：X1／X2 已确定动作的资料回填、X3 击退距离、连招帧数与伤害／失衡、Y 重击制作深度、技能轮盘 XYAB 对应技能与松开 LB 的处理、B 交互优先级、敌人招式表、收藏馆最新平面图／白盒尺寸、Boss 身份与动作参考、目标 PC 配置。P2：完整成长、商业流程时长、发行平台、语言、定价、配音、重玩评价和无障碍范围。')
+    missing['items'][5]=p('最新确认：汇报时间为 12 月 15 日，连招方案已确定；X4 向后转身抛环，X5 在圆环弹回后跃向目标并劈下。按住 LB 打开技能轮盘，XYAB 选择并释放技能。Y 重击（保留）、轮盘关闭时 B 交互／处决、闪避最高优先、主角救人动机与死亡倒放继续沿用。')
+    data=replace_all({
+        '当前版本全程使用持环近战，不需要抛环或收环完成这段循环。':'连招按当前已确定方案衔接。',
+        '辅助模式可扩大完美闪避与 QTE 窗口、降低伤害':'辅助模式可扩大完美闪避窗口、降低伤害',
+        '建议提供自动 QTE、镜头震动强度':'建议提供镜头震动强度',
+        '切片至少包含 QTE 自动完成与震动／闪光开关':'切片至少包含震动／闪光开关',
+        '动画、镜头、声音和少量 QTE 共同形成记忆点。':'动画、镜头与声音共同形成记忆点。',
+        '当前检查墙角、台阶与持环死亡；离手死亡留待后续恢复投掷再测，倒放后角色须回到合法地面且武器唯一。':'检查墙角、台阶、持环死亡及 X4／X5 圆环离手期间的死亡；倒放后角色须回到合法地面且圆环唯一。',
+        '抛环、回程控制与远程弱点暂缓。':'X4 抛环与 X5 弹回追击按已确定连招实现；独立远程机制另行确认。',
+        '后续恢复投掷模块后再评估成长。':'先验证当前连招，再评估相关成长收益。',
+        '后续候选：恢复投掷后才测试远程弱点。':'后续候选：扩展远程机制时再测试弱点。',
+        '恢复投掷后再测离手状态。':'连段抛环与弹回追击需测试离手状态。'
+    })
+    return data
