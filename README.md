@@ -2,11 +2,11 @@
 
 THELOOPMAN 的网页需求入口，分为战斗策划、关卡策划、系统策划、剧情与美术。内容基线为 v0.8 策划分册。
 
-在线访问：https://Xuke916.github.io/rewinder-requirements/
+在线访问：https://Xuke916.github.io/THELOOPMAN/
 
 ## 使用
 
-直接浏览四个分类，使用顶部搜索（快捷键 `/` 或 `Ctrl/Cmd + K`）查找需求，可按“已有 / 建议 / 待定 / 暂缓”筛选包含标记的章节。每章支持复制独立链接；手机可通过目录选择器跳转。首页提供完整 Word 分册下载。
+直接浏览四个分类，使用顶部搜索（快捷键 `/` 或 `Ctrl/Cmd + K`）查找需求，可按“已有 / 建议 / 待定 / 暂缓”筛选包含标记的章节。每章支持复制独立链接；电脑与手机均可展开本册目录跳转。首页提供完整 Word 分册下载。
 
 “已有”表示已确认的设计方向，不等于已实装；“建议”需要原型验证，未确认的参数与制作状态不视为完成。
 
@@ -24,7 +24,8 @@ python -m http.server 4173 --directory dist
 
 - `dist/data.js`：网页全部章节与状态标记。
 - `dist/app.js`：页面、路由、搜索、内容展示。
-- `dist/style.css`：响应式样式。
+- `dist/style.css`：首页与通用响应式样式。
+- `dist/article.css`：宽幅封面、深紫背景与居中单栏的策划阅读页样式。
 - `dist/assets/`：项目提供的概念图。
 - `dist/downloads/`：策划分册归档。
 - `prepare_content.py`：在原项目工作区内，从 `planning_build/split_v08.py` 生成网页数据；独立仓库内可直接维护 `data.js`。

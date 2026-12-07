@@ -1,0 +1,81 @@
+/* Planning pages: wide cover, generous spacing, centered editorial column. */
+body.reader{background:#282842;color:#f5f1fb}
+body.reader header{background:#282842f2;border-bottom-color:#ffffff14}
+body.reader .brand-mark span,body.reader nav a.active:after{color:#ffaccb;background-color:transparent}
+body.reader nav a.active:after{background:#ffaccb}
+body.reader footer{background:#24243d;color:#bab7d1;border-top-color:#ffffff20}
+body.reader footer .footer-brand{color:#f5d0df}
+.reader .reader-title{padding:0 0 28px;overflow:visible;min-height:0;border:0;background:none}
+.reader .reader-title:after{display:none}
+.reader .reader-title>img{position:static;display:block;width:calc(100% - 80px);max-width:1320px;height:auto;aspect-ratio:2.35;object-fit:cover;object-position:center;opacity:1;margin:0 auto;background:#171321;border:14px solid #19132a;border-top:0}
+.reader .reader-title .wrap{width:calc(100% - 48px);max-width:800px;margin:78px auto 0}
+.reader .breadcrumbs{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:500;color:#e8dcf6;margin:0 0 42px;line-height:1.8}
+.reader .breadcrumbs span{color:#ad92d0;font-size:23px;font-weight:300}
+.reader .breadcrumbs a:hover{color:#ffaccb}
+.reader .reader-title h1{font-size:56px;line-height:1.2;letter-spacing:-1px;max-width:800px;color:#ffaccb;font-weight:700;margin:0 0 44px}
+.reader .reader-title .article-date{font-size:14px;color:#e1d8ef;line-height:1.8;margin:0 0 38px}
+.reader .article-date span{color:#b5afcd;margin-left:20px}
+.reader .reader-title .article-lead{font-size:20px;line-height:1.9;color:#f3eefb;max-width:none;margin:0}
+.reader .reader-layout{display:block;width:calc(100% - 48px);max-width:800px;padding:0 0 100px}
+.reader .doc-tabs{display:flex;gap:10px;margin:18px 0 24px;flex-wrap:wrap}
+.reader .doc-tabs a{font-size:14px;line-height:1.8;padding:5px 0;margin-right:18px;background:none;border:0;border-radius:0;color:#d1c7e5;border-bottom:1px solid transparent}
+.reader .doc-tabs a.current,.reader .doc-tabs a:hover{color:#ffaccb;border-color:#ffaccb}
+.reader .doc-toolbar{border-color:#ffffff24;padding-bottom:24px;margin-bottom:24px}
+.reader .doc-toolbar p{font-size:14px;color:#bab0d0;max-width:none}
+.reader .doc-toolbar button{font-size:14px;border-color:#ffffff45;color:#eee5f7;padding:7px 18px}
+.reader .chapter-index{border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;margin:0 0 28px;padding:18px 0}
+.reader .chapter-index summary{cursor:pointer;color:#f2e4f6;font-size:16px;list-style-position:inside}
+.reader .chapter-index summary span{font-size:14px;color:#afa6ca;margin-left:14px}
+.reader .toc{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;border:0;margin-top:18px}
+.reader .toc a{font-size:14px;color:#d5cbe5;border-color:#ffffff20;padding:8px 0 8px 15px;margin:0}
+.reader .toc a:hover,.reader .toc a.selected{color:#ffaccb;border-color:#ffaccb;background:#ffaccb08}
+.reader .legend{background:#1d1d351f;border-left:2px solid #877099;color:#c6bbda;font-size:14px;padding:16px 20px;line-height:2;margin:0 0 55px}
+.reader .tag.existing{color:#c7e9d5;background:#71988b30}
+.reader .tag.proposed{color:#e3d1ff;background:#a285cf30}
+.reader .tag.pending{color:#ffe0ac;background:#b09a622b}
+.reader .tag.deferred{color:#ffc4d8;background:#ad68852e}
+.reader .chapter{padding-bottom:48px;margin-bottom:58px;border-color:#ffffff24;scroll-margin-top:130px}
+.reader .chapter-heading{margin-bottom:28px;gap:25px}
+.reader .chapter h2{font-size:30px;line-height:1.5;color:#ffaccb;letter-spacing:0;font-weight:650}
+.reader .chapter h3{font-size:21px;color:#f5d6e6;margin:38px 0 18px;line-height:1.7;font-weight:600}
+.reader .chapter p{font-size:18px;line-height:2;color:#f0ebf7;margin:22px 0}
+.reader .chapter-link{font-size:13px;color:#beb0d2;margin-top:9px}
+.reader .chapter-link:hover{color:#ffaccb}
+.reader .table-scroll{border-color:#ffffff24;margin:28px 0;border-radius:0;background:#1e1e342b}
+.reader .chapter table{font-size:16px;line-height:1.9}
+.reader .chapter th{background:#1e1e36;color:#f7d1e3;border-color:#ffffff24;padding:16px}
+.reader .chapter td{color:#e4deef;border-color:#ffffff18;padding:18px 16px;font-size:16px}
+.reader .chapter td:first-child{color:#f2d0e3}
+.reader .chapter a.source-link{color:#ffaccb;font-size:16px;border-color:#ffaccb70}
+.reader .gallery{margin:40px 0;gap:24px}
+.reader .gallery img{border-radius:0}
+.reader .gallery figcaption{font-size:14px;color:#c8badb;margin-top:12px}
+.reader .milestone-page .milestone{max-width:1000px;margin-left:auto;margin-right:auto}
+.reader .milestone-page .chapter{max-width:800px;margin-left:auto;margin-right:auto}
+@media(min-width:1700px){.reader .reader-title>img{max-width:1480px;aspect-ratio:2.5}.reader .reader-title .wrap{margin-top:92px}}
+@media(max-width:760px){
+ .reader .reader-title>img{width:100%;border:0;aspect-ratio:1.6;object-position:center}
+ .reader .reader-title .wrap{margin-top:42px;width:calc(100% - 44px)}
+ .reader .breadcrumbs{font-size:13px;gap:9px;margin-bottom:27px}
+ .reader .breadcrumbs span{font-size:19px}
+ .reader .reader-title h1{font-size:38px;line-height:1.3;letter-spacing:0;margin-bottom:28px}
+ .reader .reader-title .article-date{font-size:13px;margin-bottom:28px}
+ .reader .article-date span{margin-left:12px}
+ .reader .reader-title .article-lead{font-size:17px;line-height:1.95}
+ .reader .reader-layout{width:calc(100% - 44px);padding-bottom:60px}
+ .reader .doc-tabs{gap:6px 17px;margin:6px 0 20px}
+ .reader .doc-tabs a{margin:0;font-size:14px}
+ .reader .doc-toolbar p{font-size:13px;max-width:190px}
+ .reader .doc-toolbar button{font-size:13px;padding:7px 13px}
+ .reader .toc{grid-template-columns:1fr;gap:2px}
+ .reader .chapter-index{padding:16px 0}
+ .reader .legend{font-size:13px;padding:14px;margin-bottom:40px}
+ .reader .chapter{scroll-margin-top:100px;margin-bottom:40px;padding-bottom:34px}
+ .reader .chapter h2{font-size:25px}
+ .reader .chapter h3{font-size:19px;margin-top:30px}
+ .reader .chapter p{font-size:16px;line-height:2;margin:20px 0}
+ .reader .chapter-link{font-size:12px;margin-top:7px}
+ .reader .chapter td,.reader .chapter th{font-size:14px;padding:13px}
+ .reader .gallery{grid-template-columns:1fr;gap:28px}
+ .reader .gallery figcaption{font-size:13px}
+}
