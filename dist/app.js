@@ -1,5 +1,6 @@
 const data=window.PROJECT_DATA;
 const main=document.querySelector('main');
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
 const categories=[
  {id:'combat',en:'COMBAT DESIGN',desc:'读招、闪避、追击。让每一次交锋都有回应。',image:'core-battle-hq.jpg'},
  {id:'levels',en:'LEVEL DESIGN',desc:'一个白盒，一个地编。走通两段走廊战斗。',image:'scene-concept-01-hq.jpg'},
@@ -50,7 +51,7 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoun
 document.addEventListener('keydown',e=>{if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();if(!dialog.open)openSearch()}});
 function renderFilters(){document.querySelector('#search-filters').innerHTML=['全部','已有','建议','待定','暂缓'].map(s=>`<button class="${s===status?'active':''}" aria-pressed="${s===status}" data-status="${s}">${s}</button>`).join('')}
 document.querySelector('#search-filters').addEventListener('click',e=>{if(e.target.dataset.status){status=e.target.dataset.status;renderFilters();search()}});
-function highlight(s,q){if(!q)return esc(s);const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig');return esc(s).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),m=>`<mark>${m}</mark>`)}
+function highlight(s,q){if(!q)return esc(s);return esc(s).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),m=>`<mark>${m}</mark>`)}
 function search(){const q=searchInput.value.trim().toLowerCase();let results=searchEntries.filter(e=>(!searchScope||e.id===searchScope)&&(!q||e.text.toLowerCase().includes(q))&&(status==='全部'||e.text.includes('【'+status)||e.chapter.title.includes(status)));
  document.querySelector('#search-count').textContent=`${results.length} 个匹配章节${status!=='全部'?' · 筛选包含“'+status+'”标记的章节':''}`;
  document.querySelector('#search-results').innerHTML=results.length?results.map(e=>{let at=q?e.text.toLowerCase().indexOf(q):0;let start=Math.max(0,at-38);let snippet=e.text.slice(start,start+150);return `<button class="result" data-destination="${e.id}/${e.chapter.id}"><span>${esc(e.label)}</span><h3>${highlight(e.chapter.title,q)}</h3><p>${start?'…':''}${highlight(snippet,q)}${e.text.length>start+150?'…':''}</p></button>`}).join(''):'<p class="empty">没有找到匹配内容，试试更短的关键词或切换状态。</p>'}
