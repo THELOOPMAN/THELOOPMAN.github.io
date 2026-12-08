@@ -79,3 +79,19 @@ body.reader footer .footer-brand{color:#f5d0df}
  .reader .gallery{grid-template-columns:1fr;gap:28px}
  .reader .gallery figcaption{font-size:13px}
 }
+
+/* Meeting briefing and keyboard-controlled presentation. */
+.review-entry{margin-left:24px}.reader-tools{display:flex;gap:12px;flex-wrap:wrap}
+#review-deck{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#282842;color:#f5f1fb;display:none;box-shadow:none}
+#review-deck[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deck-toolbar,.deck-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 5vw;border-bottom:1px solid #ffffff25}
+.deck-toolbar>div{display:flex;align-items:center;gap:24px}.deck-toolbar>span{font-size:14px;letter-spacing:1px;color:#d5c6e6}
+#review-deck button{padding:8px 22px;border:1px solid #ffffff50;background:transparent;color:#f4e5f1;border-radius:32px;font-size:14px}
+#review-deck button:disabled{opacity:.3;cursor:default}.deck-content{overflow:auto;padding:32px max(6vw,24px);overscroll-behavior:contain}
+#review-deck .chapter{max-width:1250px;margin:auto;padding:0;border:0;scroll-margin:0}#review-deck .chapter h2{color:#ffaccb;font-size:clamp(27px,3.5vw,48px)}
+#review-deck .chapter h3{font-size:24px;color:#f3d1e3}#review-deck .chapter p{font-size:clamp(17px,1.65vw,23px);line-height:1.9;color:#ece5f3}
+#review-deck .chapter table{font-size:clamp(16px,1.3vw,19px);min-width:650px}#review-deck .chapter th{background:#1d1d33;color:#ffbfd8;border-color:#ffffff30;padding:14px 18px}#review-deck .chapter td{color:#e9e1f0;border-color:#ffffff20;padding:14px 18px;font-size:inherit}
+#review-deck .table-scroll{border-color:#ffffff30}#review-deck .chapter-link{display:none}.deck-controls{border:0;border-top:1px solid #ffffff25}.deck-controls p{font-size:13px;color:#c3b4d5;margin:0}
+@media(max-width:1100px) and (min-width:761px){header{gap:14px}header nav{gap:17px}.header-actions{gap:15px}.search-button kbd{display:none}.download{padding:10px 14px}}
+@media(max-width:760px){header{flex-wrap:wrap;height:110px;padding-top:10px;padding-bottom:8px;align-content:center;row-gap:0}header .brand{order:0;margin-right:auto}header .header-actions{order:1}header>nav{order:2;width:100%;margin:0;justify-content:space-between;gap:12px}header>nav a{padding:6px 0;font-size:13px}header>nav a.active:after{bottom:0}.review-entry{margin-left:0;margin-right:20px}.reader-tools{gap:7px}#review-deck .deck-toolbar{padding:12px 18px}.deck-toolbar>span{font-size:12px}.deck-toolbar>div{gap:12px}#review-deck button{font-size:13px;padding:8px 14px}.deck-controls{padding:12px 18px}.deck-controls p{display:none}.deck-content{padding:24px 20px}.reader .chapter{scroll-margin-top:130px}}
+@media(max-width:359px){header nav>a:first-child{display:block}}
