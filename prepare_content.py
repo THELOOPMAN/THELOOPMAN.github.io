@@ -56,6 +56,8 @@ for kind,args,*_ in boss['items']:
 
 from current_rules import apply_current_rules
 out=apply_current_rules(out)
+from meeting_review import apply_meeting_review
+out=apply_meeting_review(out)
 
 dist=here/'dist';(dist/'assets').mkdir(exist_ok=True,parents=True)
 (dist/'data.js').write_text('window.PROJECT_DATA = '+json.dumps(out,ensure_ascii=False)+';\n',encoding='utf-8')
