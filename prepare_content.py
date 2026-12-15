@@ -72,6 +72,23 @@ character_art=[
 ]
 art_index=out['story']['chapters'].index(art)
 out['story']['chapters'][art_index:art_index]=character_art
+art.pop('gallery',None)
+out['story']['chapters'][out['story']['chapters'].index(art):out['story']['chapters'].index(art)]=[
+    {'id':'story-scene-art','title':'场景概念图','items':[], 'fullArt':True,
+     'gallery':[
+         ['environment-concept-01.png','展陈空间 · 组合展架'],
+         ['environment-concept-02.png','暖光展厅 · 空间氛围'],
+         ['environment-concept-03.png','中庭空间 · 悬挂构件'],
+         ['environment-concept-04.png','展厅战斗 · 氛围构图'],
+         ['environment-concept-05.png','冷色展陈空间'],
+         ['environment-concept-06.png','红色空间 · 群战氛围'],
+         ['environment-concept-07.png','展柜与顶灯 · 空间设计'],
+         ['environment-concept-08.jpg','展陈空间 · 布展状态'],
+         ['environment-concept-09.png','暖光展厅 · 视觉标注稿'],
+     ]},
+    {'id':'story-prop-art','title':'场景道具细节','items':[], 'fullArt':True, 'propArt':True,
+     'gallery':[['environment-prop-display.png','道具细节 · 立式展示台'],['environment-prop-incense.png','道具细节 · 香炉与台座']]},
+]
 # Retire the standalone midterm delivery section and its overview plan.
 out['overview']['chapters']=[c for c in out['overview']['chapters'] if c['id']!='overview-4']
 
