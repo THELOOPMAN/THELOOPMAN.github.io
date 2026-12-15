@@ -59,6 +59,22 @@ out=apply_current_rules(out)
 from meeting_review import apply_meeting_review
 out=apply_meeting_review(out)
 
+# Current character sheets, grouped according to the user's classification.
+art=next(c for c in out['story']['chapters'] if c['id']=='story-art')
+art['gallery']=[entry for entry in art['gallery'] if entry[0].startswith('scene-')]
+character_art=[
+    {'id':'story-hero-art','title':'主角概念图','items':[], 'fullArt':True,
+     'gallery':[['character-protagonist.png','主角 · 角色概念图'],['character-protagonist-model.jpg','主角 · 模型三视图']]},
+    {'id':'story-enemy-art','title':'小型敌人与重型敌人概念图','items':[], 'fullArt':True,
+     'gallery':[['character-small-heavy.png','小型敌人与重型敌人 · 角色概念图'],['character-heavy-model.jpg','重型敌人 · 模型三视图'],['character-small-suit-model.jpg','小型敌人 · 西装模型三视图'],['character-small-shirt-model.jpg','小型敌人 · 衬衫模型三视图']]},
+    {'id':'story-elite-art','title':'精英怪概念图','items':[], 'fullArt':True,
+     'gallery':[['character-elite-concept.png','精英怪 · 概念设定'],['character-elite-portrait.png','精英怪 · 形象展示']]},
+]
+art_index=out['story']['chapters'].index(art)
+out['story']['chapters'][art_index:art_index]=character_art
+# Retire the standalone midterm delivery section and its overview plan.
+out['overview']['chapters']=[c for c in out['overview']['chapters'] if c['id']!='overview-4']
+
 dist=here/'dist';(dist/'assets').mkdir(exist_ok=True,parents=True)
 (dist/'data.js').write_text('window.PROJECT_DATA = '+json.dumps(out,ensure_ascii=False)+';\n',encoding='utf-8')
 assets=['cover-hero-hq.jpg','core-battle-hq.jpg','scene-concept-01-hq.jpg','scene-concept-04-hq.jpg','character-concept-fighter-hq.jpg','hero-sketch-01-hq.jpg','level-blockout-hq.jpg']
